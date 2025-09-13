@@ -1,12 +1,20 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
-
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs"
+import AllScreen from './src/screens/tabs/AllScreen'
+import Completed from './src/screens/tabs/Completed'
+import Pending from './src/screens/tabs/Pending'
 export default function App() {
+  const Tab = createBottomTabNavigator();
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Tab.Navigator>
+        <Tab.Screen name='AllScreen' component={AllScreen}/>
+        <Tab.Screen name='Completed' component={Completed}/>
+        <Tab.Screen name='Pending' component={Pending}/>
+      </Tab.Navigator>
+    </NavigationContainer>
   );
 }
 
